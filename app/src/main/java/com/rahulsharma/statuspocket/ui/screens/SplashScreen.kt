@@ -27,7 +27,7 @@ fun SplashScreen(onNavigateToHome: () -> Unit) {
         label = "alpha"
     )
     
-    val scaleAnim = animateFloatAsState(
+     val scaleAnim = animateFloatAsState(
         targetValue = if (startAnimation) 1f else 0.7f,
         animationSpec = spring(
             dampingRatio = Spring.DampingRatioMediumBouncy,
