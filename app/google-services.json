@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "442186983095",
+    "project_id": "statuspocket-7ae6a",
+    "storage_bucket": "statuspocket-7ae6a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:442186983095:android:bddbd08671d1d1bea80f32",
+        "android_client_info": {
+          "package_name": "com.rahulsharma.statuspocket"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBH5eo79AJnJK1DmrnHpJdcWOY4LAFn6rM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
