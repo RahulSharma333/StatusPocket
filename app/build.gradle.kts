@@ -4,6 +4,9 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     id("com.google.gms.google-services")
+    // If this plugin fails to apply with AGP 9, remove this line only (crash reports still work;
+    // upload mapping.txt by hand). See RELEASE.md.
+    alias(libs.plugins.firebase.crashlytics)
 }
 
 // Release signing details live in keystore.properties next to settings.gradle.kts.
@@ -88,6 +91,7 @@ dependencies {
     implementation(libs.kotlinx.coroutines.play.services)
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.analytics)
+    implementation(libs.firebase.crashlytics)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)

@@ -27,6 +27,9 @@ Install the release build on a real phone and test it before uploading (R8 shrin
 
 ## 3. Before every upload
 
+- Crash reports: if the Crashlytics Gradle plugin had to be removed (AGP 9 issue), upload
+  `app/build/outputs/mapping/release/mapping.txt` to Firebase Console → Crashlytics after each release.
+
 - Raise `versionCode` by 1 in `app/build.gradle.kts` (and `versionName` when users should see a new version).
 - Tag the release: `git tag v1.0.0 && git push bitbucket --tags`
 
@@ -42,7 +45,7 @@ Install the release build on a real phone and test it before uploading (R8 shrin
    - Content rating: complete the questionnaire (utility app, no user-generated content shared through the app).
    - Target audience: 13+ (do not select children).
    - Data safety (with Firebase Analytics as it is now):
-     - Data collected: App activity (app interactions), App info and performance (diagnostics),
+     - Data collected: App activity (app interactions), App info and performance (crash logs, diagnostics),
        Device or other IDs (Firebase app instance ID).
      - Purpose: Analytics. Not shared with third parties for their own use. Encrypted in transit: Yes.
      - Users can request deletion: No (anonymous IDs) — or remove Firebase Analytics to declare "No data collected".

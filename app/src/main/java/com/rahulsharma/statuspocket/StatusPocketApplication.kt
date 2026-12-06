@@ -7,8 +7,15 @@ import coil.ImageLoaderFactory
 import coil.decode.GifDecoder
 import coil.decode.ImageDecoderDecoder
 import coil.decode.VideoFrameDecoder
+import com.google.firebase.crashlytics.FirebaseCrashlytics
 
 class StatusPocketApplication : Application(), ImageLoaderFactory {
+    override fun onCreate() {
+        super.onCreate()
+        // Lets crash reports be filtered by build type in the Firebase console.
+        FirebaseCrashlytics.getInstance().setCustomKey("build_type", BuildConfig.BUILD_TYPE)
+    }
+
     override fun newImageLoader(): ImageLoader {
         return ImageLoader.Builder(this)
             .components {

@@ -14,7 +14,7 @@
     <string name="disclaimer_not_affiliated">Status Pocket is an independent app. It is not affiliated with, endorsed by or sponsored by WhatsApp LLC or Meta Platforms, Inc. Please save and share only content you have permission to use.</string>
 
     <!-- Privacy policy (keep in sync with PRIVACY_POLICY.md and the URL entered in Play Console) -->
-    <string name="privacy_policy_text">Status Pocket works on your device.\n\nFiles. The app only reads the folder you choose (the .Statuses folder). Statuses you save are copied to Pictures/StatusPocket and Movies/StatusPocket on your phone. Photos you edit stay on your phone. Nothing is uploaded to us.\n\nAnalytics. The app uses Google Firebase Analytics to collect anonymous usage data such as app opens, device model, Android version and an app instance ID. This helps us fix problems and improve the app. It does not include your photos, videos, contacts or messages.\n\nDirect chat. A phone number you type in Direct Chat is only passed to WhatsApp on your phone. It is not stored or sent to us.\n\nChildren. The app is not directed at children under 13.\n\nContact. Questions about privacy: use the developer email shown on the Google Play listing.</string>
+    <string name="privacy_policy_text">Status Pocket works on your device.\n\nFiles. The app only reads the folder you choose (the .Statuses folder). Statuses you save are copied to Pictures/StatusPocket and Movies/StatusPocket on your phone. Photos you edit stay on your phone. Nothing is uploaded to us.\n\nAnalytics and crash reports. The app uses Google Firebase Analytics and Firebase Crashlytics to collect anonymous usage data and crash reports, such as app opens, device model, Android version, an app instance ID and the technical details of a crash. This helps us fix problems and improve the app. It does not include your photos, videos, contacts or messages.\n\nDirect chat. A phone number you type in Direct Chat is only passed to WhatsApp on your phone. It is not stored or sent to us.\n\nChildren. The app is not directed at children under 13.\n\nContact. Questions about privacy: use the developer email shown on the Google Play listing.</string>
     <!-- Common actions -->
     <string name="action_apply">Apply</string>
     <string name="action_back">Back</string>
@@ -120,4 +120,8 @@
     <string name="theme_dark">Dark</string>
     <string name="settings_dynamic_color">Wallpaper colours</string>
     <string name="settings_dynamic_color_subtitle">Use colours from your wallpaper</string>
+
+    <!-- Debug builds only -->
+    <string name="settings_test_crash">Test crash</string>
+    <string name="settings_test_crash_subtitle">Debug build only: sends a test crash to Crashlytics</string>
 </resources>

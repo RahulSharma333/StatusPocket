@@ -10,8 +10,8 @@ Status Pocket ("the app") is developed by Rahul Sharma. This policy explains wha
 - Photos you open in the editor are processed on your phone. Background removal uses Google ML Kit on the device.
 - No photos, videos or files are uploaded to the developer or any server.
 
-## Analytics
-The app uses Google Firebase Analytics. It collects anonymous usage data such as app opens, screens used, device model, Android version and an app instance ID. It does not collect photos, videos, contacts, messages or phone numbers. Google's privacy policy: https://policies.google.com/privacy
+## Analytics and crash reports
+The app uses Google Firebase Analytics and Firebase Crashlytics. They collect anonymous usage data and crash reports, such as app opens, screens used, device model, Android version, an app instance ID and technical details of crashes. It does not collect photos, videos, contacts, messages or phone numbers. Google's privacy policy: https://policies.google.com/privacy
 
 ## Direct Chat
 A phone number or message you type in Direct Chat is passed only to WhatsApp on your phone. The app does not store or send it anywhere else.

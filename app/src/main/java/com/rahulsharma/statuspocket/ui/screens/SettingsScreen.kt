@@ -8,6 +8,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.BugReport
 import androidx.compose.material.icons.outlined.DarkMode
 import androidx.compose.material.icons.outlined.FolderOpen
 import androidx.compose.material.icons.outlined.Info
@@ -106,6 +107,16 @@ fun SettingsScreen(onChangeFolder: () -> Unit) {
                 title = stringResource(R.string.settings_version),
                 subtitle = stringResource(R.string.settings_version_value, BuildConfig.VERSION_NAME)
             )
+            if (BuildConfig.DEBUG) {
+                // Debug builds only: checks that Crashlytics receives crashes.
+                HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
+                SettingsRow(
+                    icon = Icons.Outlined.BugReport,
+                    title = stringResource(R.string.settings_test_crash),
+                    subtitle = stringResource(R.string.settings_test_crash_subtitle),
+                    onClick = { throw RuntimeException("Test crash from Status Pocket (debug)") }
+                )
+            }
         }
         Spacer(modifier = Modifier.height(16.dp))
     }
