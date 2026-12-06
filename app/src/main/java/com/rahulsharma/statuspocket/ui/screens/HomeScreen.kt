@@ -2,6 +2,7 @@ package com.rahulsharma.statuspocket.ui.screens
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -209,7 +210,8 @@ private fun StatusCard(
         modifier = Modifier
             .fillMaxWidth()
             .aspectRatio(0.75f)
-            .clip(RoundedCornerShape(16.dp))
+            .clip(MaterialTheme.shapes.medium)
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
             .clickable(onClick = onClick)
     ) {
         AsyncImage(

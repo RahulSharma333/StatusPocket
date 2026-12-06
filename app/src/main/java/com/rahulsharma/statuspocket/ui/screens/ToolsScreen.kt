@@ -8,11 +8,9 @@ import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Chat
@@ -23,17 +21,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.rahulsharma.statuspocket.R
 import com.rahulsharma.statuspocket.viewmodels.StatusViewModel
-import com.rahulsharma.statuspocket.ui.theme.WhatsAppGreen
+import java.util.Locale
 
 @Composable
 fun ToolsScreen(viewModel: StatusViewModel) {
     var showDirectChat by remember { mutableStateOf(false) }
     var showCleaner by remember { mutableStateOf(false) }
+    val colors = MaterialTheme.colorScheme
 
     Column(
         modifier = Modifier
@@ -41,32 +41,34 @@ fun ToolsScreen(viewModel: StatusViewModel) {
             .padding(16.dp)
     ) {
         Text(
-            text = "Smart Tools",
+            text = stringResource(R.string.tools_title),
             style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(bottom = 24.dp, start = 8.dp)
+            color = colors.onSurface,
+            modifier = Modifier.padding(start = 8.dp, top = 8.dp, bottom = 20.dp)
         )
 
         LazyVerticalGrid(
-            columns = GridCells.Fixed(2),
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+            columns = GridCells.Adaptive(minSize = 160.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             item {
                 ToolCard(
-                    title = "Direct Chat",
-                    description = "Message a number without saving it",
+                    title = stringResource(R.string.tool_direct_chat_title),
+                    description = stringResource(R.string.tool_direct_chat_desc),
                     icon = Icons.AutoMirrored.Filled.Chat,
-                    color = WhatsAppGreen,
+                    containerColor = colors.primaryContainer,
+                    contentColor = colors.onPrimaryContainer,
                     onClick = { showDirectChat = true }
                 )
             }
             item {
                 ToolCard(
-                    title = "Cleaner",
-                    description = "Free up space used by saved statuses",
+                    title = stringResource(R.string.tool_cleaner_title),
+                    description = stringResource(R.string.tool_cleaner_desc),
                     icon = Icons.Default.CleaningServices,
-                    color = Color(0xFFE91E63),
+                    containerColor = colors.tertiaryContainer,
+                    contentColor = colors.onTertiaryContainer,
                     onClick = { showCleaner = true }
                 )
             }
@@ -78,19 +80,39 @@ fun ToolsScreen(viewModel: StatusViewModel) {
 }
 
 @Composable
-fun ToolCard(title: String, description: String, icon: ImageVector, color: Color, onClick: () -> Unit) {
+private fun ToolCard(
+    title: String,
+    description: String,
+    icon: ImageVector,
+    containerColor: Color,
+    contentColor: Color,
+    onClick: () -> Unit
+) {
     Card(
-        modifier = Modifier.fillMaxWidth().height(140.dp).clickable { onClick() },
-        shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
+        onClick = onClick,
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 150.dp),
+        shape = MaterialTheme.shapes.large,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)
     ) {
-        Column(modifier = Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.Center) {
-            Surface(modifier = Modifier.size(40.dp), shape = RoundedCornerShape(12.dp), color = color.copy(alpha = 0.1f)) {
-                Icon(imageVector = icon, contentDescription = null, modifier = Modifier.padding(8.dp), tint = color)
+        Column(modifier = Modifier.padding(16.dp)) {
+            Surface(
+                modifier = Modifier.size(44.dp),
+                shape = MaterialTheme.shapes.small,
+                color = containerColor,
+                contentColor = contentColor
+            ) {
+                Icon(imageVector = icon, contentDescription = null, modifier = Modifier.padding(10.dp))
             }
-            Spacer(modifier = Modifier.height(12.dp))
-            Text(text = title, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
-            Text(text = description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Spacer(modifier = Modifier.height(16.dp))
+            Text(text = title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = description,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
     }
 }
@@ -108,30 +130,30 @@ fun DirectChatDialog(onDismiss: () -> Unit) {
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Direct Chat") },
+        title = { Text(stringResource(R.string.tool_direct_chat_title)) },
         text = {
             Column {
                 OutlinedTextField(
                     value = phoneNumber,
                     onValueChange = { phoneNumber = it },
-                    label = { Text("Phone number with country code") },
-                    placeholder = { Text("+91 98765 43210") },
+                    label = { Text(stringResource(R.string.direct_chat_phone_label)) },
+                    placeholder = { Text(stringResource(R.string.direct_chat_phone_placeholder)) },
                     isError = phoneNumber.isNotEmpty() && !isValid,
                     supportingText = {
-                        if (phoneNumber.isNotEmpty() && !isValid) Text("Enter 8 to 15 digits, including country code")
+                        if (phoneNumber.isNotEmpty() && !isValid) Text(stringResource(R.string.direct_chat_phone_error))
                     },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(12.dp)
+                    shape = MaterialTheme.shapes.small
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 OutlinedTextField(
                     value = message,
                     onValueChange = { message = it },
-                    label = { Text("Message (optional)") },
+                    label = { Text(stringResource(R.string.direct_chat_message_label)) },
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(12.dp)
+                    shape = MaterialTheme.shapes.small
                 )
             }
         },
@@ -144,12 +166,12 @@ fun DirectChatDialog(onDismiss: () -> Unit) {
                         context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
                         onDismiss()
                     } catch (e: ActivityNotFoundException) {
-                        Toast.makeText(context, "No app found to open this chat", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, R.string.msg_no_chat_app, Toast.LENGTH_SHORT).show()
                     }
                 }
-            ) { Text("Open chat") }
+            ) { Text(stringResource(R.string.direct_chat_open)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } }
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } }
     )
 }
 
@@ -161,24 +183,21 @@ fun CleanerDialog(viewModel: StatusViewModel, onDismiss: () -> Unit) {
         onDismiss()
     }
     val count = state.saved.size
+    val megabytes = String.format(Locale.getDefault(), "%.2f", state.savedSizeBytes / (1024.0 * 1024.0))
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Cleaner") },
+        title = { Text(stringResource(R.string.tool_cleaner_title)) },
         text = {
             Column {
-                Text("Space used by $count saved statuses:")
+                Text(stringResource(R.string.cleaner_count, count))
                 Text(
-                    text = "${"%.2f".format(state.savedSizeBytes / (1024.0 * 1024.0))} MB",
+                    text = stringResource(R.string.cleaner_size_mb, megabytes),
                     style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = Color(0xFFE91E63)
+                    color = MaterialTheme.colorScheme.tertiary
                 )
                 Spacer(modifier = Modifier.height(8.dp))
-                Text(
-                    "This deletes every status you saved with Status Pocket from your phone. It cannot be undone.",
-                    style = MaterialTheme.typography.bodySmall
-                )
+                Text(stringResource(R.string.cleaner_warning), style = MaterialTheme.typography.bodySmall)
             }
         },
         confirmButton = {
@@ -192,9 +211,12 @@ fun CleanerDialog(viewModel: StatusViewModel, onDismiss: () -> Unit) {
                         onDismiss()
                     }
                 },
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFE91E63))
-            ) { Text("Delete all") }
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.error,
+                    contentColor = MaterialTheme.colorScheme.onError
+                )
+            ) { Text(stringResource(R.string.cleaner_delete_all)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } }
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } }
     )
 }

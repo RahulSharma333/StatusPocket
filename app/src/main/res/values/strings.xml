@@ -87,4 +87,37 @@
     <string name="msg_edit_failed">Could not apply that edit. Try a smaller photo.</string>
     <string name="msg_bg_remove_failed">Background removal failed. It works best on photos of people.</string>
     <string name="msg_compressed_kb">Compressed to about %1$d KB</string>
+    <!-- Navigation -->
+    <string name="nav_statuses">Statuses</string>
+    <string name="nav_editor">Editor</string>
+    <string name="nav_tools">Tools</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Tools -->
+    <string name="tools_title">Tools</string>
+    <string name="tool_direct_chat_title">Direct Chat</string>
+    <string name="tool_direct_chat_desc">Message a number without saving it</string>
+    <string name="tool_cleaner_title">Cleaner</string>
+    <string name="tool_cleaner_desc">Free up space used by saved statuses</string>
+    <string name="direct_chat_phone_label">Phone number with country code</string>
+    <string name="direct_chat_phone_placeholder">+91 98765 43210</string>
+    <string name="direct_chat_phone_error">Enter 8 to 15 digits, including the country code</string>
+    <string name="direct_chat_message_label">Message (optional)</string>
+    <string name="direct_chat_open">Open chat</string>
+    <string name="msg_no_chat_app">No app found to open this chat</string>
+    <string name="cleaner_count">Saved statuses: %1$d</string>
+    <string name="cleaner_size_mb">%1$s MB</string>
+    <string name="cleaner_warning">This deletes every status you saved with Status Pocket from your phone. It cannot be undone.</string>
+    <string name="cleaner_delete_all">Delete all</string>
+
+    <!-- Settings: sections and appearance -->
+    <string name="settings_section_statuses">Statuses</string>
+    <string name="settings_section_appearance">Appearance</string>
+    <string name="settings_section_about">About</string>
+    <string name="settings_theme">Theme</string>
+    <string name="theme_system">Same as phone</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_dynamic_color">Wallpaper colours</string>
+    <string name="settings_dynamic_color_subtitle">Use colours from your wallpaper</string>
 </resources>
