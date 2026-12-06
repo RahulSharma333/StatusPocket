@@ -1,6 +1,7 @@
 package com.rahulsharma.statuspocket.ui.screens
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -69,7 +70,11 @@ fun MainScreen(
         NavHost(
             navController = navController,
             startDestination = Screen.Statuses.route,
-            modifier = Modifier.padding(innerPadding)
+            // Each tab has its own Scaffold. Consuming the outer padding stops them from adding the
+            // navigation-bar and status-bar insets a second time (that left an empty strip above the tabs).
+            modifier = Modifier
+                .padding(innerPadding)
+                .consumeWindowInsets(innerPadding)
         ) {
             composable(Screen.Statuses.route) {
                 HomeScreen(viewModel = viewModel, onOpen = onOpenStatus)
