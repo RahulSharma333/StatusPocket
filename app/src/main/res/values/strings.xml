@@ -1,3 +1,18 @@
 <resources>
     <string name="app_name">Status Pocket</string>
+
+    <!-- Common -->
+    <string name="action_close">Close</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_privacy_policy">Privacy policy</string>
+    <string name="settings_privacy_policy_subtitle">How Status Pocket handles your data</string>
+    <string name="settings_version">Version</string>
+    <string name="settings_version_value">Status Pocket v%1$s</string>
+    <string name="settings_disclaimer_title">Disclaimer</string>
+    <string name="disclaimer_not_affiliated">Status Pocket is an independent app. It is not affiliated with, endorsed by or sponsored by WhatsApp LLC or Meta Platforms, Inc. Please save and share only content you have permission to use.</string>
+
+    <!-- Privacy policy (keep in sync with PRIVACY_POLICY.md and the URL entered in Play Console) -->
+    <string name="privacy_policy_text">Status Pocket works on your device.\n\nFiles. The app only reads the folder you choose (the .Statuses folder). Statuses you save are copied to Pictures/StatusPocket and Movies/StatusPocket on your phone. Photos you edit stay on your phone. Nothing is uploaded to us.\n\nAnalytics. The app uses Google Firebase Analytics to collect anonymous usage data such as app opens, device model, Android version and an app instance ID. This helps us fix problems and improve the app. It does not include your photos, videos, contacts or messages.\n\nDirect chat. A phone number you type in Direct Chat is only passed to WhatsApp on your phone. It is not stored or sent to us.\n\nChildren. The app is not directed at children under 13.\n\nContact. Questions about privacy: use the developer email shown on the Google Play listing.</string>
 </resources>

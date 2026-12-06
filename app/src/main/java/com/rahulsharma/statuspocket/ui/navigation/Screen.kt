@@ -19,9 +19,9 @@ sealed class Screen(
     val selectedIcon: ImageVector,
     val unselectedIcon: ImageVector
 ) {
-    object WhatsApp : Screen(
-        route = "whatsapp",
-        title = "WhatsApp",
+    object Statuses : Screen(
+        route = "statuses",
+        title = "Statuses",
         selectedIcon = Icons.Filled.Home,
         unselectedIcon = Icons.Outlined.Home
     )
@@ -49,7 +49,7 @@ sealed class Screen(
 }
 
 val bottomNavItems = listOf(
-    Screen.WhatsApp,
+    Screen.Statuses,
     Screen.Editor,
     Screen.Tools,
     Screen.Settings

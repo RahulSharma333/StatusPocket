@@ -57,10 +57,10 @@ fun MainScreen(
     ) { innerPadding ->
         NavHost(
             navController = navController,
-            startDestination = Screen.WhatsApp.route,
+            startDestination = Screen.Statuses.route,
             modifier = Modifier.padding(innerPadding)
         ) {
-            composable(Screen.WhatsApp.route) {
+            composable(Screen.Statuses.route) {
                 HomeScreen(viewModel, onStatusClick = { status ->
                     val encodedUri = URLEncoder.encode(status.uri.toString(), "UTF-8")
                     rootNavController.navigate("status_detail?uri=$encodedUri&type=${status.type.name}")

@@ -66,10 +66,4 @@ object ImageEditorUtils {
         }
         return resultBitmap
     }
-    
-    fun saveBitmapToUri(context: Context, byteArray: ByteArray): Uri? {
-        val file = File(context.cacheDir, "edited_image_${System.currentTimeMillis()}.jpg")
-        FileOutputStream(file).use { it.write(byteArray) }
-        return Uri.fromFile(file)
-    }
 }
