@@ -17,6 +17,7 @@ splashscreen = "1.0.1"
 crashlyticsPlugin = "3.0.7"
 playServicesAds = "25.4.0"
 ump = "3.2.0"
+appUpdate = "2.1.0"
 
 [libraries]
 coil-compose = { group = "io.coil-kt", name = "coil-compose", version.ref = "coil" }
@@ -28,6 +29,8 @@ androidx-navigation-compose = { group = "androidx.navigation", name = "navigatio
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-core-splashscreen = { group = "androidx.core", name = "core-splashscreen", version.ref = "splashscreen" }
 firebase-analytics = { module = "com.google.firebase:firebase-analytics" }
+firebase-config = { module = "com.google.firebase:firebase-config" }
+play-app-update = { group = "com.google.android.play", name = "app-update", version.ref = "appUpdate" }
 firebase-crashlytics = { module = "com.google.firebase:firebase-crashlytics" }
 firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }

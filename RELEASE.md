@@ -59,3 +59,18 @@ Install the release build on a real phone and test it before uploading (R8 shrin
    Release builds use the real ad units; debug builds use Google's test ads. Never tap your own live ads.
 5. **Store listing**: use `store/listing.md`, `store/play_icon_512.png` and `store/feature_graphic_1024x500.png`,
    plus at least 2 phone screenshots. Do not show the WhatsApp logo or name in screenshots or graphics.
+
+## 5. Force an update (Firebase Remote Config)
+
+The app reads `min_supported_version_code` from Firebase Remote Config at start-up.
+Installs with a lower `versionCode` must update before they can use the app.
+
+1. Firebase console → project `statuspocket-7ae6a` → **Remote Config** → **Add parameter**.
+2. Key `min_supported_version_code`, type **Number**, default value `1`. **Publish changes**.
+3. To force everyone below version N to update: change the value to N and publish. Use only for
+   serious problems (crashes, broken features). Users get Play's full-screen update screen.
+
+Normal updates need nothing: when a newer version has been on Play for 2+ days, the app downloads
+it in the background (asking at most every 3 days) and offers "Restart".
+In-app updates only work for installs from Play; test them with Play Console **internal app sharing**.
+

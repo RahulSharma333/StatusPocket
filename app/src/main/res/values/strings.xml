@@ -128,4 +128,11 @@
     <string name="ad_badge">Ad</string>
     <string name="settings_privacy_choices">Privacy choices</string>
     <string name="settings_privacy_choices_subtitle">Change your consent for personalised ads</string>
+    <!-- App updates -->
+    <string name="update_required_title">Update required</string>
+    <string name="update_required_message">This version of Status Pocket is no longer supported. Please update to keep using the app.</string>
+    <string name="action_update">Update</string>
+    <string name="update_downloaded">Update downloaded</string>
+    <string name="action_restart">Restart</string>
+    <string name="action_later">Later</string>
 </resources>

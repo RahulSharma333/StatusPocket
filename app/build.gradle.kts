@@ -103,6 +103,8 @@ dependencies {
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.analytics)
     implementation(libs.firebase.crashlytics)
+    implementation(libs.firebase.config)
+    implementation(libs.play.app.update)
     implementation(libs.play.services.ads)
     implementation(libs.ump)
     testImplementation(libs.junit)
