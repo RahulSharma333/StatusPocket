@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Single-colour icon for Android 13+ themed icons: the arrow is cut out of the pocket. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M32,38 Q32,33 37,33 L71,33 Q76,33 76,38 L76,57 C76,69 66,77 54,79 C42,77 32,69 32,57 Z M50.5,47 L57.5,47 L57.5,57 L63,57 L54,67 L45,57 L50.5,57 Z" />
+</vector>

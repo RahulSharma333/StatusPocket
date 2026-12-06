@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -12,7 +13,6 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.rahulsharma.statuspocket.ui.components.MessageToasts
 import com.rahulsharma.statuspocket.ui.screens.MainScreen
-import com.rahulsharma.statuspocket.ui.screens.SplashScreen
 import com.rahulsharma.statuspocket.ui.screens.StatusDetailScreen
 import com.rahulsharma.statuspocket.ui.theme.StatusPocketTheme
 import com.rahulsharma.statuspocket.viewmodels.StatusList
@@ -20,6 +20,8 @@ import com.rahulsharma.statuspocket.viewmodels.StatusViewModel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        // System splash screen (icon on brand colour) instead of a second, custom splash.
+        installSplashScreen()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
@@ -28,17 +30,8 @@ class MainActivity : ComponentActivity() {
                 val viewModel: StatusViewModel = viewModel()
                 NavHost(
                     navController = navController,
-                    startDestination = "splash"
+                    startDestination = "main"
                 ) {
-                    composable("splash") {
-                        SplashScreen(
-                            onNavigateToHome = {
-                                navController.navigate("main") {
-                                    popUpTo("splash") { inclusive = true }
-                                }
-                            }
-                        )
-                    }
                     composable("main") {
                         MainScreen(
                             viewModel = viewModel,

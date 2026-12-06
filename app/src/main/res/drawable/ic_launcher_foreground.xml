@@ -1,28 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Status Pocket: a pocket with a "save" arrow going into it. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    
-    <!-- Pocket Base -->
+    <!-- Pocket -->
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M24,34 C24,30.68 26.68,28 30,28 L78,28 C81.32,28 84,30.68 84,34 L84,74 C84,77.32 81.32,80 78,80 L30,80 C26.68,80 24,77.32 24,74 Z" />
-    
-    <!-- Pocket Detail (The fold/opening) -->
+        android:pathData="M32,38 Q32,33 37,33 L71,33 Q76,33 76,38 L76,57 C76,69 66,77 54,79 C42,77 32,69 32,57 Z" />
+    <!-- Pocket seam -->
     <path
-        android:fillColor="#E3F2FD"
-        android:pathData="M24,34 L54,54 L84,34 L84,34 L24,34 Z" />
-
-    <!-- Play/Status Icon in the center of the pocket -->
+        android:fillColor="#E4E0FF"
+        android:pathData="M32,42 L76,42 L76,44 L32,44 Z" />
+    <!-- Save arrow -->
     <path
-        android:fillColor="#1976D2"
-        android:pathData="M48,45 L48,65 L64,55 Z" />
-
-    <!-- Fancy accent: A small notification/status dot -->
-    <path
-        android:fillColor="#4CAF50"
-        android:pathData="M76,36 m-4,0 a4,4 0 1,1 8,0 a4,4 0 1,1 -8,0" />
-
+        android:fillColor="#FF7A59"
+        android:pathData="M50.5,47 L57.5,47 L57.5,57 L63,57 L54,67 L45,57 L50.5,57 Z" />
 </vector>

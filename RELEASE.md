@@ -1,0 +1,51 @@
+# Releasing Status Pocket to Google Play
+
+## 1. Create the upload key (once)
+
+Run in the project folder (Android Studio terminal):
+
+```
+mkdir -p keys
+keytool -genkeypair -v -keystore keys/statuspocket-upload.jks -alias upload \
+  -keyalg RSA -keysize 2048 -validity 10000
+```
+
+Then copy `keystore.properties.example` to `keystore.properties` and fill in the passwords.
+Back up `keys/statuspocket-upload.jks` and the passwords in two safe places (for example a password
+manager and an offline drive). Both files are ignored by git.
+
+Alternatively use Android Studio: Build → Generate Signed App Bundle → Create new.
+
+## 2. Build the release bundle
+
+```
+./gradlew clean testDebugUnitTest bundleRelease
+```
+
+Output: `app/build/outputs/bundle/release/app-release.aab`.
+Install the release build on a real phone and test it before uploading (R8 shrinking is on).
+
+## 3. Before every upload
+
+- Raise `versionCode` by 1 in `app/build.gradle.kts` (and `versionName` when users should see a new version).
+- Tag the release: `git tag v1.0.0 && git push bitbucket --tags`
+
+## 4. Play Console (first release)
+
+1. Create the app: name "Status Pocket", default language English (United States) or English (India), App, Free.
+2. Turn on **Play App Signing** and upload the AAB to **Testing → Closed testing**.
+   Personal developer accounts must run a closed test with at least 12 testers for 14 days before production.
+3. **App content**
+   - Privacy policy: the public URL where you host `PRIVACY_POLICY.md`.
+   - Ads: No.
+   - App access: All functionality is available without special access.
+   - Content rating: complete the questionnaire (utility app, no user-generated content shared through the app).
+   - Target audience: 13+ (do not select children).
+   - Data safety (with Firebase Analytics as it is now):
+     - Data collected: App activity (app interactions), App info and performance (diagnostics),
+       Device or other IDs (Firebase app instance ID).
+     - Purpose: Analytics. Not shared with third parties for their own use. Encrypted in transit: Yes.
+     - Users can request deletion: No (anonymous IDs) — or remove Firebase Analytics to declare "No data collected".
+     - Photos/videos: NOT collected (they never leave the phone).
+4. **Store listing**: use `store/listing.md`, `store/play_icon_512.png` and `store/feature_graphic_1024x500.png`,
+   plus at least 2 phone screenshots. Do not show the WhatsApp logo or name in screenshots or graphics.

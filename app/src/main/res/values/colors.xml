@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="primary_blue">#1976D2</color>
-    <color name="secondary_blue">#42A5F5</color>
-    <color name="white">#FFFFFFFF</color>
-    <color name="black">#FF000000</color>
+    <!-- Brand colours; the Compose theme uses the same values (ui/theme/Color.kt). -->
+    <color name="brand_indigo">#5B4BDB</color>
+    <color name="brand_indigo_dark">#3B2DB5</color>
+    <color name="brand_coral">#FF7A59</color>
+    <color name="splash_background">#5B4BDB</color>
+    <color name="window_background_light">#FCFBFF</color>
+    <color name="window_background_dark">#131218</color>
 </resources>
