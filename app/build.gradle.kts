@@ -31,6 +31,9 @@ android {
         versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        // AdMob app ID (goes into the manifest).
+        manifestPlaceholders["admobAppId"] = "ca-app-pub-7985612162070435~8600397245"
     }
 
     signingConfigs {
@@ -47,6 +50,10 @@ android {
     buildTypes {
         debug {
             versionNameSuffix = "-debug"
+            // Google's test ad units: safe to tap. Never use real ad units while developing.
+            buildConfigField("String", "AD_UNIT_NATIVE", "\"ca-app-pub-3940256099942544/2247696110\"")
+            buildConfigField("String", "AD_UNIT_BANNER", "\"ca-app-pub-3940256099942544/9214589741\"")
+            buildConfigField("String", "AD_UNIT_INTERSTITIAL", "\"ca-app-pub-3940256099942544/1033173712\"")
         }
         release {
             isMinifyEnabled = true
@@ -56,6 +63,10 @@ android {
                 "proguard-rules.pro"
             )
             if (hasReleaseKey) signingConfig = signingConfigs.getByName("release")
+            // Real ad units from AdMob.
+            buildConfigField("String", "AD_UNIT_NATIVE", "\"ca-app-pub-7985612162070435/2091488354\"")
+            buildConfigField("String", "AD_UNIT_BANNER", "\"ca-app-pub-7985612162070435/5782662212\"")
+            buildConfigField("String", "AD_UNIT_INTERSTITIAL", "\"ca-app-pub-7985612162070435/6306065532\"")
         }
     }
     compileOptions {
@@ -92,6 +103,8 @@ dependencies {
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.analytics)
     implementation(libs.firebase.crashlytics)
+    implementation(libs.play.services.ads)
+    implementation(libs.ump)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)

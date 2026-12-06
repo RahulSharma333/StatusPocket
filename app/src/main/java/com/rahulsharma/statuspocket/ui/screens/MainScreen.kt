@@ -1,5 +1,6 @@
 package com.rahulsharma.statuspocket.ui.screens
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -12,6 +13,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.rahulsharma.statuspocket.BuildConfig
+import com.rahulsharma.statuspocket.ads.BannerAd
 import com.rahulsharma.statuspocket.ui.components.MessageToasts
 import com.rahulsharma.statuspocket.ui.navigation.Screen
 import com.rahulsharma.statuspocket.ui.navigation.bottomNavItems
@@ -28,32 +31,37 @@ fun MainScreen(
 
     Scaffold(
         bottomBar = {
-            NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
-                val navBackStackEntry by navController.currentBackStackEntryAsState()
-                val currentDestination = navBackStackEntry?.destination
-
-                bottomNavItems.forEach { screen ->
-                    val isSelected = currentDestination?.hierarchy?.any { it.route == screen.route } == true
-                    val title = stringResource(screen.titleRes)
-                    NavigationBarItem(
-                        icon = {
-                            Icon(
-                                imageVector = if (isSelected) screen.selectedIcon else screen.unselectedIcon,
-                                contentDescription = title
-                            )
-                        },
-                        label = { Text(title) },
-                        selected = isSelected,
-                        onClick = {
-                            navController.navigate(screen.route) {
-                                popUpTo(navController.graph.findStartDestination().id) {
-                                    saveState = true
+            val navBackStackEntry by navController.currentBackStackEntryAsState()
+            val currentDestination = navBackStackEntry?.destination
+            Column {
+                // Banner above the navigation bar on Editor, Tools and Settings (never on the status grid).
+                if (currentDestination?.route in BANNER_ROUTES) {
+                    BannerAd(adUnitId = BuildConfig.AD_UNIT_BANNER)
+                }
+                NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
+                    bottomNavItems.forEach { screen ->
+                        val isSelected = currentDestination?.hierarchy?.any { it.route == screen.route } == true
+                        val title = stringResource(screen.titleRes)
+                        NavigationBarItem(
+                            icon = {
+                                Icon(
+                                    imageVector = if (isSelected) screen.selectedIcon else screen.unselectedIcon,
+                                    contentDescription = title
+                                )
+                            },
+                            label = { Text(title) },
+                            selected = isSelected,
+                            onClick = {
+                                navController.navigate(screen.route) {
+                                    popUpTo(navController.graph.findStartDestination().id) {
+                                        saveState = true
+                                    }
+                                    launchSingleTop = true
+                                    restoreState = true
                                 }
-                                launchSingleTop = true
-                                restoreState = true
                             }
-                        }
-                    )
+                        )
+                    }
                 }
             }
         }
@@ -78,3 +86,5 @@ fun MainScreen(
         }
     }
 }
+
+private val BANNER_ROUTES = setOf(Screen.Editor.route, Screen.Tools.route, Screen.Settings.route)

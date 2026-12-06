@@ -41,15 +41,21 @@ Install the release build on a real phone and test it before uploading (R8 shrin
 3. **App content**
    - Privacy policy: https://rahulsharma333.github.io/privacy/ (source in `website/`).
    - Website: https://rahulsharma333.github.io/  ·  Email: rlssharma3110@gmail.com
-   - Ads: No.
+   - Ads: **Yes, my app contains ads.**
+   - Advertising ID: **Yes**, used for Advertising or marketing and Analytics.
    - App access: All functionality is available without special access.
    - Content rating: complete the questionnaire (utility app, no user-generated content shared through the app).
    - Target audience: 13+ (do not select children).
-   - Data safety (with Firebase Analytics as it is now):
-     - Data collected: App activity (app interactions), App info and performance (crash logs, diagnostics),
-       Device or other IDs (Firebase app instance ID).
-     - Purpose: Analytics. Not shared with third parties for their own use. Encrypted in transit: Yes.
-     - Users can request deletion: No (anonymous IDs) — or remove Firebase Analytics to declare "No data collected".
+   - Data safety (Firebase Analytics, Crashlytics and AdMob):
+     - Data collected and shared: Yes. Encrypted in transit: Yes.
+     - Location → Approximate location: collected and shared; Advertising or marketing (AdMob, from IP address).
+     - App activity → App interactions: collected and shared; Analytics, Advertising or marketing.
+     - App info and performance → Crash logs and Diagnostics: collected; App functionality, Analytics.
+     - Device or other IDs: collected and shared; Analytics, Advertising or marketing, Fraud prevention.
+     - Collection is required (not optional); data is processed ephemerally: No.
+     - Users can request deletion: Yes, by email (see the privacy policy).
      - Photos/videos: NOT collected (they never leave the phone).
-4. **Store listing**: use `store/listing.md`, `store/play_icon_512.png` and `store/feature_graphic_1024x500.png`,
+4. **AdMob**: after the app is published, link it in AdMob (App settings → Link to app store) so `app-ads.txt` is verified.
+   Release builds use the real ad units; debug builds use Google's test ads. Never tap your own live ads.
+5. **Store listing**: use `store/listing.md`, `store/play_icon_512.png` and `store/feature_graphic_1024x500.png`,
    plus at least 2 phone screenshots. Do not show the WhatsApp logo or name in screenshots or graphics.

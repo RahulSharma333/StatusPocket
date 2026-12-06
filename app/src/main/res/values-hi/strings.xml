@@ -9,7 +9,7 @@
     <string name="settings_version_value">Status Pocket v%1$s</string>
     <string name="settings_disclaimer_title">अस्वीकरण</string>
     <string name="disclaimer_not_affiliated">Status Pocket एक स्वतंत्र ऐप है। यह WhatsApp LLC या Meta Platforms, Inc. से संबद्ध, समर्थित या प्रायोजित नहीं है। कृपया केवल वही सामग्री सेव और शेयर करें जिसकी आपको अनुमति है।</string>
-    <string name="privacy_policy_text">Status Pocket आपके फ़ोन पर ही काम करता है।\n\nफ़ाइलें। ऐप केवल वही फ़ोल्डर पढ़ता है जो आप चुनते हैं (.Statuses फ़ोल्डर)। आपके सेव किए गए स्टेटस आपके फ़ोन के Pictures/StatusPocket और Movies/StatusPocket में कॉपी होते हैं। एडिट की गई फ़ोटो आपके फ़ोन पर ही रहती हैं। हमें कुछ भी अपलोड नहीं होता।\n\nएनालिटिक्स और क्रैश रिपोर्ट। ऐप Google Firebase Analytics और Firebase Crashlytics से गुमनाम उपयोग डेटा और क्रैश रिपोर्ट लेता है, जैसे ऐप खोलना, डिवाइस मॉडल, Android संस्करण, ऐप इंस्टेंस ID और क्रैश की तकनीकी जानकारी। इससे हमें समस्याएँ ठीक करने और ऐप बेहतर बनाने में मदद मिलती है। इसमें आपकी फ़ोटो, वीडियो, संपर्क या संदेश शामिल नहीं होते।\n\nडायरेक्ट चैट। डायरेक्ट चैट में लिखा गया फ़ोन नंबर केवल आपके फ़ोन के WhatsApp को भेजा जाता है। यह न सेव होता है, न हमें भेजा जाता है।\n\nबच्चे। यह ऐप 13 साल से कम उम्र के बच्चों के लिए नहीं है।\n\nसंपर्क। गोपनीयता से जुड़े सवालों के लिए: rlssharma3110@gmail.com</string>
+    <string name="privacy_policy_text">Status Pocket आपके फ़ोन पर ही काम करता है।\n\nफ़ाइलें। ऐप केवल वही फ़ोल्डर पढ़ता है जो आप चुनते हैं (.Statuses फ़ोल्डर)। आपके सेव किए गए स्टेटस आपके फ़ोन के Pictures/StatusPocket और Movies/StatusPocket में कॉपी होते हैं। एडिट की गई फ़ोटो आपके फ़ोन पर ही रहती हैं। हमें कुछ भी अपलोड नहीं होता।\n\nविज्ञापन। ऐप Google AdMob के विज्ञापन दिखाता है। विज्ञापन दिखाने और मापने के लिए Google आपके डिवाइस की विज्ञापन ID, IP पता और अनुमानित स्थान इस्तेमाल कर सकता है। यूरोपीय आर्थिक क्षेत्र, यूके और स्विट्ज़रलैंड में पहले आपकी सहमति ली जाती है, और आप सेटिंग्स → गोपनीयता विकल्प में कभी भी उसे बदल सकते हैं। आप Android सेटिंग्स में अपनी विज्ञापन ID रीसेट कर सकते हैं।\n\nएनालिटिक्स और क्रैश रिपोर्ट। ऐप Google Firebase Analytics और Firebase Crashlytics से गुमनाम उपयोग डेटा और क्रैश रिपोर्ट लेता है, जैसे ऐप खोलना, डिवाइस मॉडल, Android संस्करण, ऐप इंस्टेंस ID और क्रैश की तकनीकी जानकारी। इससे हमें समस्याएँ ठीक करने और ऐप बेहतर बनाने में मदद मिलती है। इसमें आपकी फ़ोटो, वीडियो, संपर्क या संदेश शामिल नहीं होते।\n\nडायरेक्ट चैट। डायरेक्ट चैट में लिखा गया फ़ोन नंबर केवल आपके फ़ोन के WhatsApp को भेजा जाता है। यह न सेव होता है, न हमें भेजा जाता है।\n\nबच्चे। यह ऐप 13 साल से कम उम्र के बच्चों के लिए नहीं है।\n\nसंपर्क। गोपनीयता से जुड़े सवालों के लिए: rlssharma3110@gmail.com</string>
     <string name="action_apply">लागू करें</string>
     <string name="action_back">वापस</string>
     <string name="action_cancel">रद्द करें</string>
@@ -103,4 +103,8 @@
     <string name="settings_dynamic_color_subtitle">अपने वॉलपेपर के रंग इस्तेमाल करें</string>
     <string name="settings_test_crash">टेस्ट क्रैश</string>
     <string name="settings_test_crash_subtitle">केवल डीबग बिल्ड: Crashlytics को टेस्ट क्रैश भेजता है</string>
+    <!-- विज्ञापन -->
+    <string name="ad_badge">विज्ञापन</string>
+    <string name="settings_privacy_choices">गोपनीयता विकल्प</string>
+    <string name="settings_privacy_choices_subtitle">पर्सनलाइज़्ड विज्ञापनों के लिए अपनी सहमति बदलें</string>
 </resources>

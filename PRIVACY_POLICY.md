@@ -10,6 +10,9 @@ Status Pocket ("the app") is developed by Rahul Sharma. This policy explains wha
 - Photos you open in the editor are processed on your phone. Background removal uses Google ML Kit on the device.
 - No photos, videos or files are uploaded to the developer or any server.
 
+## Advertising
+The app shows ads through Google AdMob. To show and measure ads, Google may collect your device's advertising ID, IP address, approximate location derived from the IP address, and information about the ads you see and tap. In the European Economic Area, the UK and Switzerland the app asks for consent before personalised ads are shown; you can change your choice in Settings → Privacy choices. You can reset or delete your advertising ID in Android settings. More: https://policies.google.com/technologies/partner-sites
+
 ## Analytics and crash reports
 The app uses Google Firebase Analytics and Firebase Crashlytics. They collect anonymous usage data and crash reports, such as app opens, screens used, device model, Android version, an app instance ID and technical details of crashes. It does not collect photos, videos, contacts, messages or phone numbers. Google's privacy policy: https://policies.google.com/privacy
 

@@ -7,7 +7,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.itemsIndexed
+import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -32,6 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -41,6 +42,10 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
 import com.rahulsharma.statuspocket.R
+import com.rahulsharma.statuspocket.ads.AdsManager
+import com.rahulsharma.statuspocket.ads.NativeAdPool
+import com.rahulsharma.statuspocket.ads.NativeAdRow
+import com.rahulsharma.statuspocket.ads.findActivity
 import com.rahulsharma.statuspocket.models.Status
 import com.rahulsharma.statuspocket.models.StatusSource
 import com.rahulsharma.statuspocket.models.StatusType
@@ -64,6 +69,7 @@ fun HomeScreen(
         uri?.let(viewModel::onFolderPicked)
     }
     val saveWithPermission = rememberSaveWithPermission()
+    val activity = LocalContext.current.findActivity()
 
     // Reload when the user comes back from WhatsApp with new statuses.
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -135,7 +141,11 @@ fun HomeScreen(
                         state = state,
                         list = list,
                         onOpen = { index -> onOpen(list, index) },
-                        onSave = { status -> saveWithPermission { viewModel.save(status) } }
+                        onSave = { status ->
+                            saveWithPermission {
+                                viewModel.save(status) { activity?.let(AdsManager::onStatusSaved) }
+                            }
+                        }
                     )
                 }
             }
@@ -177,6 +187,7 @@ private fun StatusGrid(
     onSave: (Status) -> Unit
 ) {
     val items = state.list(list)
+    val showAds by AdsManager.canRequestAds.collectAsStateWithLifecycle()
     LazyVerticalGrid(
         columns = GridCells.Adaptive(minSize = 110.dp),
         modifier = Modifier.fillMaxSize(),
@@ -184,18 +195,29 @@ private fun StatusGrid(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        itemsIndexed(items, key = { _, item -> item.uri.toString() }) { index, status ->
-            StatusCard(
-                status = status,
-                showSave = list != StatusList.SAVED,
-                isSaved = state.isSaved(status),
-                isSaving = state.isSaving(status),
-                onClick = { onOpen(index) },
-                onSave = { onSave(status) }
-            )
+        items.forEachIndexed { index, status ->
+            item(key = status.uri.toString()) {
+                StatusCard(
+                    status = status,
+                    showSave = list != StatusList.SAVED,
+                    isSaved = state.isSaved(status),
+                    isSaving = state.isSaving(status),
+                    onClick = { onOpen(index) },
+                    onSave = { onSave(status) }
+                )
+            }
+            // A full-width native ad after every 12 statuses (not after the last one).
+            val slot = (index + 1) / ADS_EVERY - 1
+            if (showAds && (index + 1) % ADS_EVERY == 0 && index < items.lastIndex && slot < NativeAdPool.MAX_SLOTS) {
+                item(key = "ad_${list.name}_$slot", span = { GridItemSpan(maxLineSpan) }) {
+                    NativeAdRow(slot = slot)
+                }
+            }
         }
     }
 }
+
+private const val ADS_EVERY = 12
 
 @Composable
 private fun StatusCard(

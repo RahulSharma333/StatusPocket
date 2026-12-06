@@ -170,7 +170,8 @@ class StatusViewModel(application: Application) : AndroidViewModel(application) 
     // Save and delete
     // ---------------------------------------------------------------------
 
-    fun save(status: Status) {
+    /** Saves a status to the gallery. [onSaved] runs on the main thread after a successful save. */
+    fun save(status: Status, onSaved: (() -> Unit)? = null) {
         val state = _uiState.value
         if (state.isSaving(status)) return
         if (state.isSaved(status)) {
@@ -182,7 +183,10 @@ class StatusViewModel(application: Application) : AndroidViewModel(application) 
             val ok = repository.saveStatus(status)
             _uiState.update { it.copy(savingNames = it.savingNames - status.name) }
             send(UiMessage(if (ok) R.string.msg_saved else R.string.msg_save_failed))
-            if (ok) refreshSaved()
+            if (ok) {
+                refreshSaved()
+                onSaved?.invoke()
+            }
         }
     }
 

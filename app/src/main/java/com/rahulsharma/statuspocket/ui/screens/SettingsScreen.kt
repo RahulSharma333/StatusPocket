@@ -12,6 +12,7 @@ import androidx.compose.material.icons.outlined.BugReport
 import androidx.compose.material.icons.outlined.DarkMode
 import androidx.compose.material.icons.outlined.FolderOpen
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.ManageAccounts
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.PrivacyTip
 import androidx.compose.material.icons.outlined.Shield
@@ -27,6 +28,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.rahulsharma.statuspocket.BuildConfig
 import com.rahulsharma.statuspocket.R
+import com.rahulsharma.statuspocket.ads.AdsManager
+import com.rahulsharma.statuspocket.ads.findActivity
 import com.rahulsharma.statuspocket.data.AppSettings
 import com.rahulsharma.statuspocket.data.ThemeMode
 
@@ -38,6 +41,7 @@ fun SettingsScreen(onChangeFolder: () -> Unit) {
     val dynamicColor by settings.dynamicColor.collectAsStateWithLifecycle()
     var showPrivacyPolicy by remember { mutableStateOf(false) }
     var showThemeDialog by remember { mutableStateOf(false) }
+    val privacyOptionsRequired by AdsManager.privacyOptionsRequired.collectAsStateWithLifecycle()
 
     Column(
         modifier = Modifier
@@ -89,6 +93,16 @@ fun SettingsScreen(onChangeFolder: () -> Unit) {
 
         SectionLabel(stringResource(R.string.settings_section_about))
         SettingsCard {
+            if (privacyOptionsRequired) {
+                // Required by Google for users who were asked for ad consent (EEA, UK, Switzerland).
+                SettingsRow(
+                    icon = Icons.Outlined.ManageAccounts,
+                    title = stringResource(R.string.settings_privacy_choices),
+                    subtitle = stringResource(R.string.settings_privacy_choices_subtitle),
+                    onClick = { context.findActivity()?.let { AdsManager.showPrivacyOptions(it) } }
+                )
+                HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
+            }
             SettingsRow(
                 icon = Icons.Outlined.PrivacyTip,
                 title = stringResource(R.string.settings_privacy_policy),

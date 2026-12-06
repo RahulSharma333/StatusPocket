@@ -17,6 +17,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.rahulsharma.statuspocket.ads.AdsManager
+import com.rahulsharma.statuspocket.ads.NativeAdPool
 import com.rahulsharma.statuspocket.data.AppSettings
 import com.rahulsharma.statuspocket.data.ThemeMode
 import com.rahulsharma.statuspocket.ui.components.MessageToasts
@@ -87,6 +89,14 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+
+        // Consent form (EEA/UK) when needed, then the Mobile Ads SDK.
+        AdsManager.start(this, isNewLaunch = savedInstanceState == null)
+    }
+
+    override fun onDestroy() {
+        if (isFinishing) NativeAdPool.clear()
+        super.onDestroy()
     }
 
     private companion object {
