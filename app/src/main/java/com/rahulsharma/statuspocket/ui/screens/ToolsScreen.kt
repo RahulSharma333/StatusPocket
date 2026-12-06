@@ -1,5 +1,6 @@
 package com.rahulsharma.statuspocket.ui.screens
 
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
@@ -8,29 +9,29 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.automirrored.filled.Chat
+import androidx.compose.material.icons.filled.CleaningServices
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.rahulsharma.statuspocket.data.StatusRepository
 import com.rahulsharma.statuspocket.ui.theme.WhatsAppGreen
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ToolsScreen() {
     val context = LocalContext.current
     val repository = remember { StatusRepository(context) }
     var showDirectChat by remember { mutableStateOf(false) }
     var showCleaner by remember { mutableStateOf(false) }
-    var showWhatsAppWeb by remember { mutableStateOf(false) }
-    
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -42,7 +43,7 @@ fun ToolsScreen() {
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(bottom = 24.dp, start = 8.dp)
         )
-        
+
         LazyVerticalGrid(
             columns = GridCells.Fixed(2),
             horizontalArrangement = Arrangement.spacedBy(16.dp),
@@ -50,41 +51,17 @@ fun ToolsScreen() {
         ) {
             item {
                 ToolCard(
-                    title = "WhatsApp Web",
-                    description = "Dual account mode",
-                    icon = Icons.Default.Public,
-                    color = Color(0xFF007AFF),
-                    onClick = { showWhatsAppWeb = true }
-                )
-            }
-            item {
-                ToolCard(
                     title = "Direct Chat",
-                    description = "Chat without saving",
-                    icon = Icons.Default.Chat,
+                    description = "Message a number without saving it",
+                    icon = Icons.AutoMirrored.Filled.Chat,
                     color = WhatsAppGreen,
                     onClick = { showDirectChat = true }
                 )
             }
             item {
                 ToolCard(
-                    title = "Video Splitter",
-                    description = "30s Status clips",
-                    icon = Icons.Default.ContentCut,
-                    color = Color(0xFFFF9500),
-                    onClick = { 
-                        val intent = Intent(Intent.ACTION_PICK).apply {
-                            type = "video/*"
-                        }
-                        context.startActivity(intent)
-                        Toast.makeText(context, "Choose video to cut for status", Toast.LENGTH_LONG).show()
-                    }
-                )
-            }
-            item {
-                ToolCard(
-                    title = "Deep Cleaner",
-                    description = "Free up storage",
+                    title = "Cleaner",
+                    description = "Free up space used by saved statuses",
                     icon = Icons.Default.CleaningServices,
                     color = Color(0xFFE91E63),
                     onClick = { showCleaner = true }
@@ -92,10 +69,9 @@ fun ToolsScreen() {
             }
         }
     }
-    
+
     if (showDirectChat) DirectChatDialog(onDismiss = { showDirectChat = false })
     if (showCleaner) CleanerDialog(repository, onDismiss = { showCleaner = false })
-    if (showWhatsAppWeb) WhatsAppWebDialog(onDismiss = { showWhatsAppWeb = false })
 }
 
 @Composable
@@ -116,43 +92,17 @@ fun ToolCard(title: String, description: String, icon: ImageVector, color: Color
     }
 }
 
-@Composable
-fun WhatsAppWebDialog(onDismiss: () -> Unit) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false),
-        title = { 
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("WhatsApp Web", modifier = Modifier.weight(1f))
-                IconButton(onClick = onDismiss) { Icon(Icons.Default.Close, contentDescription = "Close") }
-            }
-        },
-        text = {
-            Box(modifier = Modifier.fillMaxSize()) {
-                androidx.compose.ui.viewinterop.AndroidView(
-                    factory = { ctx ->
-                        android.webkit.WebView(ctx).apply {
-                            settings.javaScriptEnabled = true
-                            settings.domStorageEnabled = true
-                            settings.userAgentString = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36"
-                            webViewClient = android.webkit.WebViewClient()
-                            loadUrl("https://web.whatsapp.com/")
-                        }
-                    },
-                    modifier = Modifier.fillMaxSize()
-                )
-            }
-        },
-        confirmButton = {}
-    )
-}
+/** Keeps digits only, so "+91 98765-43210" becomes "919876543210". */
+internal fun cleanPhoneNumber(input: String): String = input.filter { it.isDigit() }
 
 @Composable
 fun DirectChatDialog(onDismiss: () -> Unit) {
     val context = LocalContext.current
     var phoneNumber by remember { mutableStateOf("") }
     var message by remember { mutableStateOf("") }
-    
+    val digits = cleanPhoneNumber(phoneNumber)
+    val isValid = digits.length in 8..15
+
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text("Direct Chat") },
@@ -161,7 +111,14 @@ fun DirectChatDialog(onDismiss: () -> Unit) {
                 OutlinedTextField(
                     value = phoneNumber,
                     onValueChange = { phoneNumber = it },
-                    label = { Text("Phone Number (+91...)") },
+                    label = { Text("Phone number with country code") },
+                    placeholder = { Text("+91 98765 43210") },
+                    isError = phoneNumber.isNotEmpty() && !isValid,
+                    supportingText = {
+                        if (phoneNumber.isNotEmpty() && !isValid) Text("Enter 8 to 15 digits, including country code")
+                    },
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
+                    singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(12.dp)
                 )
@@ -169,20 +126,25 @@ fun DirectChatDialog(onDismiss: () -> Unit) {
                 OutlinedTextField(
                     value = message,
                     onValueChange = { message = it },
-                    label = { Text("Message (Optional)") },
+                    label = { Text("Message (optional)") },
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(12.dp)
                 )
             }
         },
         confirmButton = {
-            Button(onClick = {
-                if (phoneNumber.isNotBlank()) {
-                    val url = "https://api.whatsapp.com/send?phone=$phoneNumber&text=${Uri.encode(message)}"
-                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
-                    onDismiss()
+            Button(
+                enabled = isValid,
+                onClick = {
+                    val url = "https://wa.me/$digits" + if (message.isNotBlank()) "?text=${Uri.encode(message)}" else ""
+                    try {
+                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                        onDismiss()
+                    } catch (e: ActivityNotFoundException) {
+                        Toast.makeText(context, "No app found to open this chat", Toast.LENGTH_SHORT).show()
+                    }
                 }
-            }) { Text("Open WhatsApp") }
+            ) { Text("Open chat") }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } }
     )
@@ -192,10 +154,10 @@ fun DirectChatDialog(onDismiss: () -> Unit) {
 fun CleanerDialog(repository: StatusRepository, onDismiss: () -> Unit) {
     var size by remember { mutableStateOf(repository.getSavedStatusesSize()) }
     val context = LocalContext.current
-    
+
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Deep Cleaner") },
+        title = { Text("Cleaner") },
         text = {
             Column {
                 Text("Total storage used by saved statuses:")
