@@ -28,7 +28,7 @@ fun BannerAd(adUnitId: String, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val widthDp = LocalConfiguration.current.screenWidthDp
     val adSize = remember(widthDp) {
-        AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(context, widthDp)
+        AdSize.getLargeAnchoredAdaptiveBannerAdSize(context, widthDp)
     }
     val adView = remember(adUnitId, adSize) {
         AdView(context).apply {

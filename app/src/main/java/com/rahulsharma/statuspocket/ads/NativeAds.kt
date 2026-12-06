@@ -110,8 +110,8 @@ fun NativeAdRow(slot: Int, modifier: Modifier = Modifier) {
     val badgeText = stringResource(R.string.ad_badge)
 
     AndroidView(
-        factory = { ctx -> NativeAdRowView(ctx) },
-        update = { view -> view.bind(loaded, colors, badgeText) },
+        factory = { ctx -> NativeAdRowView(ctx).adView },
+        update = { view -> (view.tag as NativeAdRowView).bind(loaded, colors, badgeText) },
         modifier = modifier.fillMaxWidth()
     )
 }
@@ -126,10 +126,15 @@ private data class NativeAdColors(
     val onButton: Int
 )
 
-/** NativeAdView built in code: icon, "Ad" badge, headline, body and a call-to-action button. */
-private class NativeAdRowView(context: Context) : NativeAdView(context) {
+/**
+ * Builds a NativeAdView in code: icon, "Ad" badge, headline, body and a call-to-action button.
+ * NativeAdView is final, so this holder owns one and stores itself in [NativeAdView.getTag].
+ */
+private class NativeAdRowView(private val context: Context) {
+    val adView = NativeAdView(context)
+
     private fun dp(value: Int) = TypedValue.applyDimension(
-        TypedValue.COMPLEX_UNIT_DIP, value.toFloat(), resources.displayMetrics
+        TypedValue.COMPLEX_UNIT_DIP, value.toFloat(), context.resources.displayMetrics
     ).toInt()
 
     private val rowBackground = GradientDrawable().apply { cornerRadius = dp(16).toFloat() }
@@ -187,16 +192,20 @@ private class NativeAdRowView(context: Context) : NativeAdView(context) {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             setPadding(dp(12), dp(12), dp(28), dp(12)) // extra end room for the AdChoices icon
-            setBackground(rowBackground)
+            background = rowBackground
             addView(icon)
             addView(texts)
             addView(cta)
         }
-        addView(row, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT))
-        headlineView = headline
-        bodyView = body
-        iconView = icon
-        callToActionView = cta
+        adView.addView(
+            row,
+            FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT)
+        )
+        adView.headlineView = headline
+        adView.bodyView = body
+        adView.iconView = icon
+        adView.callToActionView = cta
+        adView.tag = this
     }
 
     fun bind(ad: NativeAd, colors: NativeAdColors, badgeText: String) {
@@ -220,6 +229,6 @@ private class NativeAdRowView(context: Context) : NativeAdView(context) {
         icon.visibility = if (drawable == null) View.GONE else View.VISIBLE
         cta.text = ad.callToAction
         cta.visibility = if (ad.callToAction.isNullOrBlank()) View.GONE else View.VISIBLE
-        setNativeAd(ad)
+        adView.setNativeAd(ad)
     }
 }
