@@ -1,28 +1,35 @@
 package com.rahulsharma.statuspocket.ui.screens
 
-import android.content.Intent
+import android.app.Activity
 import android.net.Uri
-import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.IntentSenderRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.OptIn
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.material.icons.filled.Share
-import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.Share
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -30,51 +37,65 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.PlayerView
 import coil.compose.AsyncImage
-import coil.request.ImageRequest
-import com.rahulsharma.statuspocket.models.Status
+import com.rahulsharma.statuspocket.R
 import com.rahulsharma.statuspocket.models.StatusType
+import com.rahulsharma.statuspocket.ui.components.rememberSaveWithPermission
+import com.rahulsharma.statuspocket.ui.components.shareStatus
+import com.rahulsharma.statuspocket.viewmodels.StatusList
 import com.rahulsharma.statuspocket.viewmodels.StatusViewModel
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 
-@OptIn(ExperimentalMaterial3Api::class, UnstableApi::class)
+/** Full-screen viewer. Swipe left and right through the list the user opened it from. */
+@kotlin.OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun StatusDetailScreen(
-    statusUri: String,
-    statusType: String,
+    list: StatusList,
+    startIndex: Int,
     viewModel: StatusViewModel,
     onBack: () -> Unit
 ) {
     val context = LocalContext.current
-    val coroutineScope = rememberCoroutineScope()
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val items = state.list(list)
+    val saveWithPermission = rememberSaveWithPermission()
+    val deleteLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) {
+        viewModel.onDeleteConfirmed(it.resultCode == Activity.RESULT_OK)
+    }
 
-    // Auto-hide UI state
-    var isUiVisible by remember { mutableStateOf(true) }
+    if (items.isEmpty()) {
+        // Everything was deleted or the folder changed.
+        LaunchedEffect(Unit) { onBack() }
+        return
+    }
 
-    val uri = remember(statusUri) { Uri.parse(statusUri) }
-    val mediaType =
-        remember(statusType) { if (statusType == "VIDEO") StatusType.VIDEO else StatusType.IMAGE }
-    val status = remember(uri, mediaType) { Status(uri, "status", mediaType, 0, 0) }
+    val pagerState = rememberPagerState(initialPage = startIndex.coerceIn(0, items.lastIndex)) { items.size }
+    val current = items[pagerState.currentPage.coerceIn(0, items.lastIndex)]
+    var barsVisible by remember { mutableStateOf(true) }
 
-    // Auto-hide only for images; for video, the PlayerView handles its own timing
-    LaunchedEffect(isUiVisible) {
-        if (isUiVisible) {
-            delay(4000)
-            isUiVisible = false
+    // Hide the bar a few seconds after it appears on photos; videos keep it for their controls.
+    LaunchedEffect(barsVisible, current.uri) {
+        if (barsVisible && current.type == StatusType.IMAGE) {
+            delay(3500)
+            barsVisible = false
         }
     }
 
@@ -82,127 +103,136 @@ fun StatusDetailScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(Color.Black)
-            .pointerInput(Unit) {
-                detectTapGestures(
-                    onTap = { isUiVisible = !isUiVisible }
-                )
-            }
     ) {
-        // Media Content
-        if (mediaType == StatusType.IMAGE) {
-            AsyncImage(
-                model = ImageRequest.Builder(context)
-                    .data(uri)
-                    .crossfade(true)
-                    .build(),
-                contentDescription = null,
-                modifier = Modifier.fillMaxSize(),
-                contentScale = ContentScale.Fit
-            )
-        } else {
-            VideoPlayer(uri = uri, onVisibilityToggle = { isUiVisible = !isUiVisible })
+        HorizontalPager(
+            state = pagerState,
+            modifier = Modifier.fillMaxSize(),
+            key = { items.getOrNull(it)?.uri?.toString() ?: it }
+        ) { page ->
+            val status = items.getOrNull(page) ?: return@HorizontalPager
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null
+                    ) { barsVisible = !barsVisible }
+            ) {
+                if (status.type == StatusType.VIDEO && page == pagerState.currentPage) {
+                    VideoPlayer(uri = status.uri)
+                } else {
+                    AsyncImage(
+                        model = status.uri,
+                        contentDescription = status.name,
+                        modifier = Modifier.fillMaxSize(),
+                        contentScale = ContentScale.Fit
+                    )
+                    if (status.type == StatusType.VIDEO) {
+                        Icon(
+                            imageVector = Icons.Default.PlayArrow,
+                            contentDescription = null,
+                            tint = Color.White,
+                            modifier = Modifier
+                                .align(Alignment.Center)
+                                .size(56.dp)
+                        )
+                    }
+                }
+            }
         }
 
-        // Top Bar
         AnimatedVisibility(
-            visible = isUiVisible,
-            enter = fadeIn() + slideInVertically(),
-            exit = fadeOut() + slideOutVertically()
+            visible = barsVisible || current.type == StatusType.VIDEO,
+            enter = fadeIn(),
+            exit = fadeOut()
         ) {
-            CenterAlignedTopAppBar(
-                modifier = Modifier.statusBarsPadding(),
-                title = {
-                    Text(
-                        text = if (mediaType == StatusType.VIDEO) "Video Status" else "Photo Status",
-                        style = MaterialTheme.typography.titleMedium,
-                        color = Color.White
-                    )
-                },
+            TopAppBar(
+                title = { Text("${pagerState.currentPage + 1} / ${items.size}", color = Color.White) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.action_back),
                             tint = Color.White
                         )
                     }
                 },
                 actions = {
-                    IconButton(onClick = {
-                        val shareIntent = Intent(Intent.ACTION_SEND).apply {
-                            type = if (mediaType == StatusType.VIDEO) "video/mp4" else "image/jpeg"
-                            putExtra(Intent.EXTRA_STREAM, uri)
-                            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                        }
-                        context.startActivity(Intent.createChooser(shareIntent, "Share Status"))
-                    }) {
-                        Icon(
-                            imageVector = Icons.Default.Share,
-                            contentDescription = "Share",
-                            tint = Color.White
-                        )
+                    IconButton(onClick = { shareStatus(context, current) }) {
+                        Icon(Icons.Outlined.Share, contentDescription = stringResource(R.string.action_share), tint = Color.White)
                     }
-                    IconButton(onClick = {
-                        coroutineScope.launch {
-                            val success = viewModel.downloadStatus(status)
-                            if (success) {
-                                Toast.makeText(context, "Saved to Gallery!", Toast.LENGTH_SHORT)
-                                    .show()
+                    if (list == StatusList.SAVED) {
+                        IconButton(onClick = {
+                            viewModel.requestDelete(listOf(current))?.let {
+                                deleteLauncher.launch(IntentSenderRequest.Builder(it).build())
+                            }
+                        }) {
+                            Icon(Icons.Outlined.Delete, contentDescription = stringResource(R.string.action_delete), tint = Color.White)
+                        }
+                    } else {
+                        when {
+                            state.isSaving(current) -> CircularProgressIndicator(
+                                modifier = Modifier.size(24.dp),
+                                strokeWidth = 2.dp,
+                                color = Color.White
+                            )
+                            state.isSaved(current) -> IconButton(onClick = { viewModel.save(current) }) {
+                                Icon(Icons.Default.CheckCircle, contentDescription = stringResource(R.string.label_saved), tint = Color.White)
+                            }
+                            else -> IconButton(onClick = { saveWithPermission { viewModel.save(current) } }) {
+                                Icon(Icons.Default.Download, contentDescription = stringResource(R.string.action_save), tint = Color.White)
                             }
                         }
-                    }) {
-                        // Icons.Default.ArrowDropDown is widely available
-                        Icon(
-                            imageVector = Icons.Default.ArrowDropDown,
-                            contentDescription = "Save",
-                            tint = Color.White
-                        )
                     }
                 },
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
-                    containerColor = Color.Black.copy(alpha = 0.4f),
-                    titleContentColor = Color.White
-                )
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Black.copy(alpha = 0.45f))
             )
         }
     }
 }
 
+/** Plays one video on loop; pauses when the app goes to the background and is released when it leaves the screen. */
 @OptIn(UnstableApi::class)
 @Composable
-fun VideoPlayer(uri: Uri, onVisibilityToggle: () -> Unit) {
+private fun VideoPlayer(uri: Uri) {
     val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
 
-    val exoPlayer = remember {
+    val player = remember(uri) {
         ExoPlayer.Builder(context).build().apply {
             setMediaItem(MediaItem.fromUri(uri))
-            prepare()
-            playWhenReady = true
             repeatMode = Player.REPEAT_MODE_ONE
+            playWhenReady = true
+            prepare()
         }
     }
 
-    DisposableEffect(exoPlayer) {
+    DisposableEffect(player, lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            when (event) {
+                Lifecycle.Event.ON_PAUSE -> player.pause()
+                Lifecycle.Event.ON_RESUME -> player.play()
+                else -> Unit
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
         onDispose {
-            exoPlayer.release()
+            lifecycleOwner.lifecycle.removeObserver(observer)
+            player.release()
         }
     }
 
     AndroidView(
-        factory = {
-            PlayerView(context).apply {
-                player = exoPlayer
+        factory = { ctx ->
+            PlayerView(ctx).apply {
+                this.player = player
                 useController = true
                 setShowNextButton(false)
                 setShowPreviousButton(false)
                 setBackgroundColor(android.graphics.Color.BLACK)
-                setControllerHideOnTouch(true)
-                setControllerAutoShow(true)
-
-                // Set click listener on the player view content to toggle visibility
-                setOnClickListener { onVisibilityToggle() }
             }
         },
+        update = { it.player = player },
         modifier = Modifier.fillMaxSize()
     )
 }

@@ -7,29 +7,30 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
-import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.rahulsharma.statuspocket.ui.components.MessageToasts
 import com.rahulsharma.statuspocket.ui.navigation.Screen
 import com.rahulsharma.statuspocket.ui.navigation.bottomNavItems
+import com.rahulsharma.statuspocket.viewmodels.StatusList
 import com.rahulsharma.statuspocket.viewmodels.StatusViewModel
-import java.net.URLEncoder
 
 @Composable
 fun MainScreen(
     viewModel: StatusViewModel,
-    rootNavController: NavHostController
+    onOpenStatus: (list: StatusList, index: Int) -> Unit
 ) {
     val navController = rememberNavController()
-    
+    MessageToasts(viewModel.messages)
+
     Scaffold(
         bottomBar = {
             NavigationBar {
                 val navBackStackEntry by navController.currentBackStackEntryAsState()
                 val currentDestination = navBackStackEntry?.destination
-                
+
                 bottomNavItems.forEach { screen ->
                     val isSelected = currentDestination?.hierarchy?.any { it.route == screen.route } == true
                     NavigationBarItem(
@@ -61,19 +62,16 @@ fun MainScreen(
             modifier = Modifier.padding(innerPadding)
         ) {
             composable(Screen.Statuses.route) {
-                HomeScreen(viewModel, onStatusClick = { status ->
-                    val encodedUri = URLEncoder.encode(status.uri.toString(), "UTF-8")
-                    rootNavController.navigate("status_detail?uri=$encodedUri&type=${status.type.name}")
-                })
+                HomeScreen(viewModel = viewModel, onOpen = onOpenStatus)
             }
             composable(Screen.Editor.route) {
                 EditorScreen()
             }
             composable(Screen.Tools.route) {
-                ToolsScreen()
+                ToolsScreen(viewModel)
             }
             composable(Screen.Settings.route) {
-                SettingsScreen()
+                SettingsScreen(onChangeFolder = viewModel::forgetFolder)
             }
         }
     }

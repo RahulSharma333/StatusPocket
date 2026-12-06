@@ -1,9 +1,13 @@
 package com.rahulsharma.statuspocket.ui.screens
 
+import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.IntentSenderRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -22,13 +26,12 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import com.rahulsharma.statuspocket.data.StatusRepository
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.rahulsharma.statuspocket.viewmodels.StatusViewModel
 import com.rahulsharma.statuspocket.ui.theme.WhatsAppGreen
 
 @Composable
-fun ToolsScreen() {
-    val context = LocalContext.current
-    val repository = remember { StatusRepository(context) }
+fun ToolsScreen(viewModel: StatusViewModel) {
     var showDirectChat by remember { mutableStateOf(false) }
     var showCleaner by remember { mutableStateOf(false) }
 
@@ -71,7 +74,7 @@ fun ToolsScreen() {
     }
 
     if (showDirectChat) DirectChatDialog(onDismiss = { showDirectChat = false })
-    if (showCleaner) CleanerDialog(repository, onDismiss = { showCleaner = false })
+    if (showCleaner) CleanerDialog(viewModel, onDismiss = { showCleaner = false })
 }
 
 @Composable
@@ -151,37 +154,46 @@ fun DirectChatDialog(onDismiss: () -> Unit) {
 }
 
 @Composable
-fun CleanerDialog(repository: StatusRepository, onDismiss: () -> Unit) {
-    var size by remember { mutableStateOf(repository.getSavedStatusesSize()) }
-    val context = LocalContext.current
+fun CleanerDialog(viewModel: StatusViewModel, onDismiss: () -> Unit) {
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val deleteLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) {
+        viewModel.onDeleteConfirmed(it.resultCode == Activity.RESULT_OK)
+        onDismiss()
+    }
+    val count = state.saved.size
 
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text("Cleaner") },
         text = {
             Column {
-                Text("Total storage used by saved statuses:")
+                Text("Space used by $count saved statuses:")
                 Text(
-                    text = "${"%.2f".format(size / (1024.0 * 1024.0))} MB",
+                    text = "${"%.2f".format(state.savedSizeBytes / (1024.0 * 1024.0))} MB",
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold,
                     color = Color(0xFFE91E63)
                 )
                 Spacer(modifier = Modifier.height(8.dp))
-                Text("This will delete all your SAVED statuses from the StatusPocket gallery.", style = MaterialTheme.typography.bodySmall)
+                Text(
+                    "This deletes every status you saved with Status Pocket from your phone. It cannot be undone.",
+                    style = MaterialTheme.typography.bodySmall
+                )
             }
         },
         confirmButton = {
             Button(
+                enabled = count > 0,
                 onClick = {
-                    if (repository.clearSavedStatuses()) {
-                        size = 0
-                        Toast.makeText(context, "Storage Cleaned!", Toast.LENGTH_SHORT).show()
+                    val request = viewModel.requestDelete(state.saved)
+                    if (request != null) {
+                        deleteLauncher.launch(IntentSenderRequest.Builder(request).build())
+                    } else {
                         onDismiss()
                     }
                 },
                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFE91E63))
-            ) { Text("Clean Now") }
+            ) { Text("Delete all") }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } }
     )

@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.FolderOpen
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.PrivacyTip
 import androidx.compose.material.icons.outlined.Shield
@@ -13,6 +14,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -20,7 +22,8 @@ import com.rahulsharma.statuspocket.BuildConfig
 import com.rahulsharma.statuspocket.R
 
 @Composable
-fun SettingsScreen() {
+fun SettingsScreen(onChangeFolder: () -> Unit) {
+    val context = LocalContext.current
     var showPrivacyPolicy by remember { mutableStateOf(false) }
 
     Column(
@@ -35,6 +38,20 @@ fun SettingsScreen() {
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(bottom = 24.dp, start = 8.dp)
         )
+
+        SettingsCard {
+            SettingsRow(
+                icon = Icons.Outlined.FolderOpen,
+                title = stringResource(R.string.settings_change_folder),
+                subtitle = stringResource(R.string.settings_change_folder_subtitle),
+                onClick = {
+                    onChangeFolder()
+                    android.widget.Toast.makeText(context, R.string.msg_folder_forgotten, android.widget.Toast.LENGTH_SHORT).show()
+                }
+            )
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
 
         SettingsCard {
             SettingsRow(

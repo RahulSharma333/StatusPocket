@@ -15,4 +15,76 @@
 
     <!-- Privacy policy (keep in sync with PRIVACY_POLICY.md and the URL entered in Play Console) -->
     <string name="privacy_policy_text">Status Pocket works on your device.\n\nFiles. The app only reads the folder you choose (the .Statuses folder). Statuses you save are copied to Pictures/StatusPocket and Movies/StatusPocket on your phone. Photos you edit stay on your phone. Nothing is uploaded to us.\n\nAnalytics. The app uses Google Firebase Analytics to collect anonymous usage data such as app opens, device model, Android version and an app instance ID. This helps us fix problems and improve the app. It does not include your photos, videos, contacts or messages.\n\nDirect chat. A phone number you type in Direct Chat is only passed to WhatsApp on your phone. It is not stored or sent to us.\n\nChildren. The app is not directed at children under 13.\n\nContact. Questions about privacy: use the developer email shown on the Google Play listing.</string>
+    <!-- Common actions -->
+    <string name="action_apply">Apply</string>
+    <string name="action_back">Back</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="action_save">Save</string>
+    <string name="action_share">Share</string>
+    <string name="label_saved">Saved</string>
+    <string name="label_video">Video</string>
+
+    <!-- Statuses screen -->
+    <string name="source_whatsapp">WhatsApp</string>
+    <string name="source_business">WA Business</string>
+    <string name="tab_images">Images</string>
+    <string name="tab_videos">Videos</string>
+    <string name="tab_saved">Saved</string>
+    <string name="setup_title">Allow access to statuses</string>
+    <string name="setup_message">Status Pocket shows the statuses you have already viewed in %1$s. Android asks you to choose that folder once.</string>
+    <string name="setup_step_1">1. Tap \"Choose folder\" below.</string>
+    <string name="setup_step_2">2. The .Statuses folder opens. If it does not, go to Android › media › com.whatsapp › WhatsApp › Media › .Statuses</string>
+    <string name="setup_step_3">3. Tap \"Use this folder\", then \"Allow\".</string>
+    <string name="setup_button">Choose folder</string>
+    <string name="setup_privacy_note">Your statuses stay on your phone.</string>
+    <string name="empty_images_title">No photo statuses yet</string>
+    <string name="empty_videos_title">No video statuses yet</string>
+    <string name="empty_statuses_message">Open WhatsApp and view some statuses, then pull down here to refresh.</string>
+    <string name="empty_saved_title">Nothing saved yet</string>
+    <string name="empty_saved_message">Tap the download button on any status to keep it in your gallery.</string>
+
+    <!-- Editor -->
+    <string name="editor_title">Photo Editor</string>
+    <string name="editor_empty_title">Make a photo status-ready</string>
+    <string name="editor_empty_message">Crop to 9:16, resize, compress, rotate or remove the background.</string>
+    <string name="editor_select_photo">Select photo</string>
+    <string name="editor_change_photo">Change</string>
+    <string name="editor_size">%1$d × %2$d px</string>
+    <string name="editor_tool_crop">9:16 Crop</string>
+    <string name="editor_tool_resize">Resize</string>
+    <string name="editor_tool_compress">Compress</string>
+    <string name="editor_tool_rotate">Rotate</string>
+    <string name="editor_tool_bg_remove">Remove BG</string>
+    <string name="editor_resize_title">Resize photo</string>
+    <string name="editor_width">Width (px)</string>
+    <string name="editor_height">Height (px)</string>
+    <string name="editor_keep_ratio">Keep aspect ratio</string>
+    <string name="editor_resize_limit">Between 1 and %1$d pixels.</string>
+    <string name="editor_compress_title">Compress photo</string>
+    <string name="editor_target_kb">Target size (KB)</string>
+    <string name="editor_compress_hint">Between 10 and 10000 KB. Smaller files upload faster but look less sharp.</string>
+
+    <!-- Settings -->
+    <string name="settings_change_folder">Change status folder</string>
+    <string name="settings_change_folder_subtitle">Choose the .Statuses folder again</string>
+
+    <!-- Messages -->
+    <string name="msg_saved">Saved to gallery</string>
+    <string name="msg_save_failed">Could not save. Please try again.</string>
+    <string name="msg_already_saved">Already saved</string>
+    <string name="msg_share_failed">No app available to share with</string>
+    <string name="msg_deleted">%1$d item(s) deleted</string>
+    <string name="msg_deleted_confirmed">Deleted</string>
+    <string name="msg_wrong_folder">That is not a .Statuses folder. Please choose the .Statuses folder.</string>
+    <string name="msg_folder_access_failed">Could not get access to that folder. Please try again.</string>
+    <string name="msg_folder_access_lost">Access to the status folder was lost. Please choose it again.</string>
+    <string name="msg_folder_forgotten">Folder removed. Open Statuses to choose it again.</string>
+    <string name="msg_load_failed">Could not load statuses. Pull down to try again.</string>
+    <string name="msg_storage_permission_needed">Storage permission is needed to save to your gallery.</string>
+    <string name="msg_open_photo_failed">Could not open that photo.</string>
+    <string name="msg_edit_failed">Could not apply that edit. Try a smaller photo.</string>
+    <string name="msg_bg_remove_failed">Background removal failed. It works best on photos of people.</string>
+    <string name="msg_compressed_kb">Compressed to about %1$d KB</string>
 </resources>
