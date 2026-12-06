@@ -1,0 +1,30 @@
+:root{--ink:#1d1b26;--muted:#5e5a6e;--bg:#fcfbff;--card:#fff;--line:#e7e4f2;--brand:#5b4bdb;--brand-dark:#3b2db5;--coral:#ff7a59}
+@media (prefers-color-scheme:dark){:root{--ink:#ecebf3;--muted:#a9a5b9;--bg:#131218;--card:#1c1b23;--line:#2c2a36;--brand:#a99dff;--brand-dark:#c9c1ff}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari",sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--brand)}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;gap:12px;height:64px}
+header.site img{width:36px;height:36px;border-radius:10px}
+header.site a.brand{font-weight:700;color:var(--ink);text-decoration:none;font-size:18px}
+header.site nav{margin-left:auto;display:flex;gap:18px;font-size:15px}
+header.site nav a{text-decoration:none;color:var(--muted)}
+.hero{padding:64px 0 40px;text-align:center}
+.hero img{width:112px;height:112px;border-radius:28px;box-shadow:0 12px 30px rgba(59,45,181,.25)}
+.hero h1{font-size:40px;line-height:1.15;margin:24px 0 12px}
+.hero p{font-size:19px;color:var(--muted);margin:0 auto 28px;max-width:540px}
+.btn{display:inline-block;background:var(--brand);color:#fff;padding:13px 24px;border-radius:999px;text-decoration:none;font-weight:600}
+@media (prefers-color-scheme:dark){.btn{color:#131218}}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;padding:24px 0 56px}
+.feature{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.feature h3{margin:0 0 6px;font-size:17px}
+.feature p{margin:0;color:var(--muted);font-size:15px}
+article{padding:40px 0 56px}
+article h1{font-size:32px;line-height:1.2;margin:0 0 4px}
+article .date{color:var(--muted);margin:0 0 28px}
+article h2{font-size:20px;margin:32px 0 8px}
+article ul{padding-left:22px}
+.lang{font-size:15px;margin-bottom:20px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding:24px 0 40px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px}

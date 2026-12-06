@@ -26,4 +26,4 @@ Status Pocket is an independent app. It is not affiliated with, endorsed by or s
 If this policy changes, the new version will be published at the same address with a new date.
 
 ## Contact
-Email: <your-developer-email@example.com>
+Email: rlssharma3110@gmail.com

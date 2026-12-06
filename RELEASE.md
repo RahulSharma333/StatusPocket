@@ -39,7 +39,8 @@ Install the release build on a real phone and test it before uploading (R8 shrin
 2. Turn on **Play App Signing** and upload the AAB to **Testing → Closed testing**.
    Personal developer accounts must run a closed test with at least 12 testers for 14 days before production.
 3. **App content**
-   - Privacy policy: the public URL where you host `PRIVACY_POLICY.md`.
+   - Privacy policy: https://rahulsharma333.github.io/privacy/ (source in `website/`).
+   - Website: https://rahulsharma333.github.io/  ·  Email: rlssharma3110@gmail.com
    - Ads: No.
    - App access: All functionality is available without special access.
    - Content rating: complete the questionnaire (utility app, no user-generated content shared through the app).
