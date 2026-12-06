@@ -1,10 +1,12 @@
 package com.rahulsharma.statuspocket.ui.navigation
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AutoFixHigh
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.outlined.AutoFixHigh
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Settings
@@ -24,11 +26,11 @@ sealed class Screen(
         unselectedIcon = Icons.Outlined.Home
     )
 
-    object Instagram : Screen(
-        route = "instagram",
-        title = "Instagram",
-        selectedIcon = Icons.Filled.Star,
-        unselectedIcon = Icons.Outlined.Star
+    object Editor : Screen(
+        route = "editor",
+        title = "Editor",
+        selectedIcon = Icons.Filled.AutoFixHigh,
+        unselectedIcon = Icons.Outlined.AutoFixHigh
     )
 
     object Tools : Screen(
@@ -48,7 +50,7 @@ sealed class Screen(
 
 val bottomNavItems = listOf(
     Screen.WhatsApp,
-    Screen.Instagram,
+    Screen.Editor,
     Screen.Tools,
     Screen.Settings
 )

@@ -1,8 +1,5 @@
 package com.rahulsharma.statuspocket.ui.screens
 
-import android.content.Intent
-import android.net.Uri
-import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -11,34 +8,28 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
 import androidx.compose.foundation.lazy.staggeredgrid.items
-import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.*
-import androidx.compose.material3.TabRowDefaults.tabIndicatorOffset
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
 import com.rahulsharma.statuspocket.models.Status
 import com.rahulsharma.statuspocket.models.StatusType
-import com.rahulsharma.statuspocket.ui.theme.InstaPink
 import com.rahulsharma.statuspocket.ui.theme.WhatsAppGreen
 import com.rahulsharma.statuspocket.viewmodels.StatusViewModel
-import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -46,10 +37,6 @@ fun HomeScreen(
     viewModel: StatusViewModel = viewModel(),
     onStatusClick: (Status) -> Unit
 ) {
-    val pagerState = rememberPagerState(pageCount = { 2 })
-    val coroutineScope = rememberCoroutineScope()
-    val tabs = listOf("WhatsApp", "Instagram")
-
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
@@ -60,64 +47,24 @@ fun HomeScreen(
                         fontWeight = FontWeight.ExtraBold
                     )
                 },
+                actions = {
+                    IconButton(onClick = { viewModel.loadWhatsAppStatuses(showLoader = true) }) {
+                        Icon(Icons.Default.Refresh, contentDescription = "Refresh")
+                    }
+                },
                 colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
                     containerColor = MaterialTheme.colorScheme.surface,
-                    titleContentColor = MaterialTheme.colorScheme.primary
+                    titleContentColor = WhatsAppGreen
                 )
             )
         }
     ) { innerPadding ->
-        Column(
+        Box(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
         ) {
-            TabRow(
-                selectedTabIndex = pagerState.currentPage,
-                containerColor = MaterialTheme.colorScheme.surface,
-                contentColor = MaterialTheme.colorScheme.primary,
-                divider = {},
-                indicator = { tabPositions ->
-                    SecondaryTabIndicator(
-                        Modifier.tabIndicatorOffset(tabPositions[pagerState.currentPage]),
-                        color = MaterialTheme.colorScheme.primary,
-                        height = 3.dp
-                    )
-                }
-            ) {
-                tabs.forEachIndexed { index, title ->
-                    Tab(
-                        selected = pagerState.currentPage == index,
-                        onClick = {
-                            coroutineScope.launch {
-                                pagerState.animateScrollToPage(index)
-                            }
-                        },
-                        text = {
-                            Text(
-                                text = title,
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = if (pagerState.currentPage == index) FontWeight.Bold else FontWeight.Normal,
-                                color = if (pagerState.currentPage == index) 
-                                    MaterialTheme.colorScheme.primary 
-                                else 
-                                    MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    )
-                }
-            }
-
-            HorizontalPager(
-                state = pagerState,
-                modifier = Modifier.fillMaxSize(),
-                verticalAlignment = Alignment.Top
-            ) { page ->
-                when (page) {
-                    0 -> WhatsAppStatusScreen(viewModel, onStatusClick)
-                    1 -> InstagramStatusScreen()
-                }
-            }
+            WhatsAppStatusScreen(viewModel, onStatusClick)
         }
     }
 }
@@ -137,11 +84,10 @@ fun WhatsAppStatusScreen(
         uri?.let { viewModel.updateTreeUri(it) }
     }
 
-    // This LaunchedEffect only triggers when the treeUri state changes (e.g., initial load from prefs or manual update).
-    // It will NOT trigger when coming back from StatusDetailScreen because treeUri remains the same.
-    LaunchedEffect(treeUri) {
-        if (treeUri != null && statuses.isEmpty()) {
-            viewModel.loadWhatsAppStatuses(showLoader = true)
+    // Force refresh every time the screen is displayed
+    LaunchedEffect(Unit) {
+        if (treeUri != null) {
+            viewModel.loadWhatsAppStatuses(showLoader = statuses.isEmpty())
         }
     }
 
@@ -281,47 +227,4 @@ fun EmptyStateView() {
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
-}
-
-@Composable
-fun InstagramStatusScreen() {
-    Box(
-        modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface),
-        contentAlignment = Alignment.Center
-    ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Icon(
-                imageVector = Icons.Default.Info,
-                contentDescription = null,
-                modifier = Modifier.size(64.dp),
-                tint = InstaPink
-            )
-            Spacer(modifier = Modifier.height(16.dp))
-            Text(
-                text = "Instagram Status",
-                style = MaterialTheme.typography.headlineSmall,
-                color = InstaPink
-            )
-            Text(
-                text = "Coming Soon",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
-    }
-}
-
-@Composable
-fun SecondaryTabIndicator(
-    modifier: Modifier = Modifier,
-    height: androidx.compose.ui.unit.Dp = 2.dp,
-    color: Color = MaterialTheme.colorScheme.primary
-) {
-    Box(
-        modifier
-            .fillMaxWidth()
-            .height(height)
-            .clip(RoundedCornerShape(topStart = 3.dp, topEnd = 3.dp))
-            .background(color)
-    )
 }

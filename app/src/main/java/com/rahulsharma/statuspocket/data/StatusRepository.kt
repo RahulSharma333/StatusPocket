@@ -91,21 +91,6 @@ class StatusRepository(private val context: Context) {
         // Implementation for sharing
     }
 
-    fun downloadFromUrl(url: String, fileName: String, type: StatusType) {
-        val request = android.app.DownloadManager.Request(Uri.parse(url))
-            .setTitle("Downloading Instagram $type")
-            .setDescription("Status Pocket is downloading your media...")
-            .setDestinationInExternalPublicDir(
-                if (type == StatusType.VIDEO) Environment.DIRECTORY_MOVIES else Environment.DIRECTORY_PICTURES,
-                "StatusPocket/$fileName"
-            )
-            .setNotificationVisibility(android.app.DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
-            .setAllowedOverMetered(true)
-            .setAllowedOverRoaming(true)
-
-        val manager = context.getSystemService(Context.DOWNLOAD_SERVICE) as android.app.DownloadManager
-        manager.enqueue(request)
-    }
 
     fun getSavedStatusesSize(): Long {
         var totalSize = 0L

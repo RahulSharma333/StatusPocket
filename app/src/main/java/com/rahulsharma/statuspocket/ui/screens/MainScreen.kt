@@ -66,8 +66,8 @@ fun MainScreen(
                     rootNavController.navigate("status_detail?uri=$encodedUri&type=${status.type.name}")
                 })
             }
-            composable(Screen.Instagram.route) {
-                InstagramStatusScreen()
+            composable(Screen.Editor.route) {
+                EditorScreen()
             }
             composable(Screen.Tools.route) {
                 ToolsScreen()
