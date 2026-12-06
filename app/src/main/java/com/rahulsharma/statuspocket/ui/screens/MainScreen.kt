@@ -1,6 +1,7 @@
 package com.rahulsharma.statuspocket.ui.screens
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.*
@@ -22,6 +23,7 @@ import com.rahulsharma.statuspocket.ui.navigation.bottomNavItems
 import com.rahulsharma.statuspocket.viewmodels.StatusList
 import com.rahulsharma.statuspocket.viewmodels.StatusViewModel
 
+@OptIn(ExperimentalLayoutApi::class) // consumeWindowInsets on older Compose versions
 @Composable
 fun MainScreen(
     viewModel: StatusViewModel,
