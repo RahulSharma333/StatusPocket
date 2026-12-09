@@ -58,6 +58,7 @@ import androidx.media3.ui.PlayerView
 import coil.compose.AsyncImage
 import com.rahulsharma.statuspocket.R
 import com.rahulsharma.statuspocket.models.StatusType
+import com.rahulsharma.statuspocket.ui.components.ZoomableImage
 import com.rahulsharma.statuspocket.ui.components.rememberSaveWithPermission
 import com.rahulsharma.statuspocket.ui.components.shareStatus
 import com.rahulsharma.statuspocket.viewmodels.StatusList
@@ -90,6 +91,9 @@ fun StatusDetailScreen(
     val pagerState = rememberPagerState(initialPage = startIndex.coerceIn(0, items.lastIndex)) { items.size }
     val current = items[pagerState.currentPage.coerceIn(0, items.lastIndex)]
     var barsVisible by remember { mutableStateOf(true) }
+    // While a photo is zoomed in, one-finger drags move the photo instead of changing page.
+    var isZoomed by remember { mutableStateOf(false) }
+    LaunchedEffect(pagerState.currentPage) { isZoomed = false }
 
     // Hide the bar a few seconds after it appears on photos; videos keep it for their controls.
     LaunchedEffect(barsVisible, current.uri) {
@@ -107,6 +111,7 @@ fun StatusDetailScreen(
         HorizontalPager(
             state = pagerState,
             modifier = Modifier.fillMaxSize(),
+            userScrollEnabled = !isZoomed,
             key = { items.getOrNull(it)?.uri?.toString() ?: it }
         ) { page ->
             val status = items.getOrNull(page) ?: return@HorizontalPager
@@ -120,6 +125,14 @@ fun StatusDetailScreen(
             ) {
                 if (status.type == StatusType.VIDEO && page == pagerState.currentPage) {
                     VideoPlayer(uri = status.uri)
+                } else if (status.type == StatusType.IMAGE) {
+                    ZoomableImage(
+                        uri = status.uri,
+                        contentDescription = status.name,
+                        isCurrentPage = page == pagerState.currentPage,
+                        onZoomChanged = { zoomed -> if (page == pagerState.currentPage) isZoomed = zoomed },
+                        onTap = { barsVisible = !barsVisible }
+                    )
                 } else {
                     AsyncImage(
                         model = status.uri,
